@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blox Maçã | Loja de Contas</title>
+<style>
+  :root{--vermelho:#8b0000;--vermelho-claro:#c1121f;--fundo:#120607;--card:#1f0b0d;--texto:#f8eeee;--suave:#c4a5a7}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.5}
+  header{background:var(--vermelho);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:16px 6%;position:sticky;top:0;z-index:10}
+  .logo{font-size:1.5rem;font-weight:800}
+  nav a{color:var(--texto);text-decoration:none;margin-right:18px}
+  nav a:hover{text-decoration:underline}
+  .hero{text-align:center;padding:80px 6%;background:radial-gradient(circle at top,#5c0000,var(--fundo) 70%)}
+  .hero h1{font-size:clamp(2rem,6vw,3.5rem);margin-bottom:12px}
+  .hero p{color:var(--suave);margin-bottom:28px}
+  .btn{display:inline-block;background:var(--vermelho);color:#fff;border:1px solid var(--vermelho-claro);border-radius:8px;padding:11px 24px;font-weight:700;text-decoration:none;cursor:pointer;font-size:1rem}
+  .btn:hover,.btn.ativo{background:var(--vermelho-claro)}
+  section{padding:50px 6%}
+  h2{text-align:center;margin-bottom:28px;font-size:1.8rem}
+  .filtros{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:30px}
+  .grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;max-width:1100px;margin:auto}
+  .card{background:var(--card);border:1px solid #4a1215;border-radius:14px;padding:22px;text-align:center;transition:transform .2s}
+  .card:hover{transform:translateY(-5px);border-color:var(--vermelho-claro)}
+  .icone{font-size:3.5rem}
+  .card ul{list-style:none;color:var(--suave);margin:12px 0}
+  .preco{font-size:1.6rem;font-weight:800;margin-bottom:14px}
+  .passos{counter-reset:p}
+  .passo{background:var(--card);border-radius:14px;padding:22px;text-align:center}
+  .passo::before{counter-increment:p;content:counter(p);display:inline-block;width:40px;height:40px;line-height:40px;border-radius:50%;background:var(--vermelho);font-weight:800;margin-bottom:10px}
+  footer{text-align:center;padding:28px 6%;background:#0b0304;color:var(--suave);font-size:.9rem}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🍎 Blox Maçã</div>
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#contas">Contas</a>
+    <a href="#como">Como comprar</a>
+  </nav>
+</header>
+
+<div class="hero" id="inicio">
+  <h1>Sua próxima conta está aqui</h1>
+  <p>Escolha a conta e finalize a compra pelo WhatsApp.</p>
+  <a class="btn" href="#contas">Ver contas</a>
+</div>
+
+<section id="Beneficios">
+  <h2>Beneficios</h2>
+  <div class="filtros">
+    <button class="btn ativo" data-filtro="todas">forte e boas contas</button>
+    <button class="btn" data-filtro="inicial">level maximo</button>
+    <button class="btn" data-filtro="media">raças e itens e frutas e espadas e armas</button>
+    <button class="btn" data-filtro="top">Contas baratas</button>
+  </div>
+  <div class="grade" id="lista"></div>
+</section>
+
+<section id="como">
+  <h2>Como comprar</h2>
+  <div class="grade passos">
+    <div class="passo"><h3>Escolha</h3><p>Selecione a conta no catálogo.</p></div>
+    <div class="passo"><h3>Combine</h3><p>Acerte o pagamento e a entrega na conversa.</p></div>
+    <div class="passo"><h3>Combine</h3><p>Acerte o pagamento e a entrega na conversa no discord .</p></div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Blox Maçã</p>
+  <p>Loja independente, sem vínculo com a Roblox Corporation.</p>
+</footer>
+
+<script>
+  // EDITE AQUI: seu número com 55 + DDD + número, só dígitos
+  const WHATSAPP = "553598383126";
+
+  // EDITE AQUI: suas contas (os dados abaixo são exemplos)
+  const contas = [
+   
+    {nome:"Contas apartir de 10 reais",  tipo:"top",     icone:"👑", preco:10, itens:["Nível máximo","Várias frutas míticas"]}
+  ];
+
+  const lista = document.getElementById("lista");
+
+  function mostrar(filtro){
+    lista.innerHTML = contas
+      .filter(c => filtro === "todas" || c.tipo === filtro)
+      .map(c => {
+        const msg = encodeURIComponent(`Olá! Tenho interesse na ${c.nome} (R$ ${c.preco}).`);
+        return `<div class="card">
+          <div class="icone">${c.icone}</div>
+          <h3>${c.nome}</h3>
+          <ul>${c.itens.map(i => `<li>${i}</li>`).join("")}</ul>
+          <div class="preco">R$ ${c.preco.toFixed(2).replace(".", ",")}</div>
+          <a class="btn" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${msg}">Comprar</a>
+        </div>`;
+      }).join("");
+  }
+
+  document.querySelectorAll("[data-filtro]").forEach(botao => {
+    botao.addEventListener("click", () => {
+      document.querySelector(".ativo").classList.remove("ativo");
+      botao.classList.add("ativo");
+      mostrar(botao.dataset.filtro);
+    });
+  });
+
+  mostrar("todas");
+</script>
+</body>
+</html>
